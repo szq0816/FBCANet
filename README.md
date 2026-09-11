@@ -13,4 +13,4 @@ Epoch: 200
 
 Batch Size: 32
 
-Patch Size:7x7(HH)/11x11（HUST2013andLongKou）
+Patch Size:7x7（HH）/11x11（HUST2013andLongKou）
