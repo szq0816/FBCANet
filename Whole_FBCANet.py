@@ -9,7 +9,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 
-from FBCANet.FBCANet import FBCANet
+from FBCANet.FBCANet_github import FBCANet
 
 from fvcore.nn import parameter_count_table
 from Config_for_datasets.Config import CONFIG_HSIC
@@ -36,8 +36,8 @@ parser.add_argument('--step_size', type=int, default=10, help='step_size')
 parser.add_argument('--gamma', type=float, default=0.4, help='gamma')
 
 parser.add_argument('--data_root', type=str, default='./datasets/', help='datasets dir')
-parser.add_argument('--classes', type=int, default=9, help='datasets classes')
-parser.add_argument('--datasets', type=str, default='LongKou', help='path to the datasets')
+parser.add_argument('--classes', type=int, default=15, help='datasets classes')
+parser.add_argument('--datasets', type=str, default='HUST2013', help='path to the datasets')
 parser.add_argument('--ablation', type=str, default='1', help='ablation')
 parser.add_argument('--windows', type=int, default=11, help='size of patches')
 parser.add_argument('--cutout', action='store_true', help='use cutout')
@@ -57,7 +57,7 @@ logging.info(args)
 # utils.set_seed(args.seed)
 
 def get_model():
-    model = FBCANet(num_classes=args.classes, in_channels=270,patch_size=args.windows)
+    model = FBCANet(num_classes=args.classes, in_channels=144,patch_size=args.windows)
     optimizer = torch.optim.SGD(model.parameters(), args.learning_rate, args.momentum, args.weight_decay)
     scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lambda epoch: 1 - (epoch / args.epochs))
     return model, optimizer, scheduler
