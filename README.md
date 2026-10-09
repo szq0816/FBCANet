@@ -1,5 +1,4 @@
 # FBCANet
-The implementation will be made publicly available soon.
 
 # Requirements
 python=3.8.20
